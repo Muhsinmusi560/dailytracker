@@ -380,6 +380,7 @@ body{-webkit-text-size-adjust:100%;font-family:'Inter',sans-serif;background:lin
   <div id="pastNotes"></div>
 </div>
 
+<div id="ver" style="text-align:center;font-size:13px;color:var(--text-dim);padding:6px 0 18px">Version 3 · fixed</div>
 </div><!-- /app-scroll -->
 
 <!-- ── BOTTOM NAV ── -->
@@ -832,6 +833,10 @@ function showToast(msg){
   setTimeout(()=>t.classList.remove('show'),1500);
 }
 
+window.addEventListener('error',e=>{
+  const v=document.getElementById('ver');
+  if(v){ v.style.color='#e11d48'; v.textContent='Error: '+e.message; }
+});
 let lastToday=todayStr();
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState!=='visible') return;
